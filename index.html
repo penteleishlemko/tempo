@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meteorologia + Unsplash + Spotify</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="janela-tempo">
+    <div class="barra-pesquisa">
+      <input type="text" id="inputCidade" placeholder="Pesquisar cidade (ex: Paris, Porto)..." value="Paris">
+      <button id="btnPesquisar">🔍</button>
+    </div>
+
+    <div id="conteudoTempo">
+      <p>A carregar...</p>
+    </div>
+
+    <!-- Secção do Spotify -->
+    <div id="boxSpotify" class="box-spotify oculto"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
