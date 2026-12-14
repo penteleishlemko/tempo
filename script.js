@@ -34,7 +34,7 @@ async function buscarDadosCidade(cidade, iniciarMusicaAuto = true) {
     if (!respTempo.ok) {
       conteudoTempo.innerHTML = `
         <div class="alert alert-danger mb-0" role="alert">
-          <i class="bi bi-exclamation-triangle-fill me-2"></i>Cidade não encontrada (${dados.message}).
+          Cidade não encontrada (${dados.message}).
         </div>
       `;
       return;
@@ -89,7 +89,6 @@ async function buscarDadosCidade(cidade, iniciarMusicaAuto = true) {
       </div>
     `;
 
-    // Carrega as restantes secções em paralelo
     carregarCarrosselUnsplash(dados.name, codigoPais);
     carregarPrevisao5Dias(dados.name, codigoPais);
     buscarMusicaSpotify(codigoPais, iniciarMusicaAuto);
@@ -101,7 +100,6 @@ async function buscarDadosCidade(cidade, iniciarMusicaAuto = true) {
   }
 }
 
-// Carrossel com 3 imagens da cidade via Unsplash API
 async function carregarCarrosselUnsplash(nomeCidade, codigoPais) {
   badgeGaleria.textContent = `${nomeCidade}, ${codigoPais}`;
   const termo = `${nomeCidade} ${codigoPais}`;
@@ -128,7 +126,7 @@ async function carregarCarrosselUnsplash(nomeCidade, codigoPais) {
       const ativo = index === 0 ? "active" : "";
 
       carrosselIndicadores.innerHTML += `
-        <button type="button" data-bs-target="#carrosselCidade" data-bs-slide-to="${index}" class="${ativo}"></button>
+        <button type="button" data-bs-target="#carrosselCidade" data-bs-slide-to="${index}" class="${ativo}" aria-label="Slide ${index + 1}"></button>
       `;
 
       const descricaoFoto = foto.alt_description || `${nomeCidade} (${index + 1})`;
@@ -137,7 +135,7 @@ async function carregarCarrosselUnsplash(nomeCidade, codigoPais) {
           <img src="${foto.urls.regular}" class="d-block w-100" alt="${descricaoFoto}">
           <div class="carousel-caption carousel-caption-custom d-none d-md-block text-start">
             <p class="mb-0 small text-light text-capitalize">${descricaoFoto}</p>
-            <span class="text-secondary" style="font-size: 0.75rem;">Foto por ${foto.user.name} • Unsplash</span>
+            <span class="text-secondary" style="font-size: 0.75rem;">Fotografia de ${foto.user.name} (Unsplash)</span>
           </div>
         </div>
       `;
@@ -148,7 +146,6 @@ async function carregarCarrosselUnsplash(nomeCidade, codigoPais) {
   }
 }
 
-// Gráfico de Previsão para 5 Dias (OpenWeatherMap Forecast API + Chart.js)
 async function carregarPrevisao5Dias(nomeCidade, codigoPais) {
   const urlForecast = `https://api.openweathermap.org/data/2.5/forecast?q=${encodeURIComponent(nomeCidade)},${codigoPais}&units=metric&lang=pt&appid=${OPENWEATHER_KEY}`;
 
@@ -157,7 +154,6 @@ async function carregarPrevisao5Dias(nomeCidade, codigoPais) {
     const dados = await resp.json();
     if (!resp.ok || !dados.list) return;
 
-    // Agrupa por dia e calcula temperatura máxima e mínima diária
     const diasMap = {};
     dados.list.forEach((item) => {
       const dataObj = new Date(item.dt * 1000);
@@ -241,7 +237,6 @@ async function carregarPrevisao5Dias(nomeCidade, codigoPais) {
   }
 }
 
-// Spotify OAuth2
 async function obterTokenSpotify() {
   const credenciais = btoa(`${SPOTIFY_CLIENT_ID.trim()}:${SPOTIFY_CLIENT_SECRET.trim()}`);
   const resposta = await fetch("https://accounts.spotify.com/api/token", {
@@ -295,10 +290,10 @@ async function buscarMusicaSpotify(codigoPais, autoplay = true) {
       boxSpotify.innerHTML = `
         <div class="d-flex justify-content-between align-items-center mb-2">
           <span class="small fw-bold text-success text-uppercase">
-            <i class="bi bi-spotify me-1"></i>Top Spotify (${codigoPais})
+            <i class="bi bi-spotify me-1"></i>Destaques Spotify (${codigoPais})
           </span>
           <button class="btn btn-outline-light btn-sm py-0 px-2" onclick="buscarMusicaSpotify('${codigoPais}', true)">
-            <i class="bi bi-shuffle me-1"></i>Outra
+            <i class="bi bi-shuffle me-1"></i>Alterar faixa
           </button>
         </div>
         <iframe
@@ -326,5 +321,4 @@ inputCidade.addEventListener("keydown", (evento) => {
   }
 });
 
-// Arranca com Paris
 buscarDadosCidade("Paris", false);

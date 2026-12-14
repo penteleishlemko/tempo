@@ -54,7 +54,6 @@ body {
   padding: 0.75rem;
 }
 
-/* Carrossel com altura fixa elegante */
 .carousel-item img {
   height: 340px;
   width: 100%;
@@ -69,7 +68,6 @@ body {
   padding: 1.5rem 1rem 1rem;
 }
 
-/* Player Spotify */
 .spotify-player {
   border: none;
   border-radius: 12px;
@@ -78,7 +76,6 @@ body {
   display: block;
 }
 
-/* Gráfico responsivo */
 .grafico-wrapper {
   position: relative;
   height: 270px;
